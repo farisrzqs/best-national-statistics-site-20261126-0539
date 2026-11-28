@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+</defs>
+<rect x="0" y="0" width="1200" height="630" fill="#faf7f1" />
+<rect x="0" y="0" width="1200" height="10" fill="#14213d" />
+<rect x="0" y="620" width="1200" height="10" fill="#14213d" />
+<rect x="60" y="46" width="84" height="84" fill="#fffdf8" stroke="#14213d" stroke-width="3" />
+<text x="100" y="108" font-size="58" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d" text-anchor="middle">A</text>
+<text x="122" y="108" font-size="58" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#c7512f" text-anchor="middle">.</text>
+<text x="168" y="92" font-size="52" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d">AngkaNusa</text>
+<text x="170" y="122" font-size="19" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#5b6b82" letter-spacing="2">STATISTIK INDONESIA · INDONESIA IN NUMBERS</text>
+<text x="60" y="248" font-size="80" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d">284,67 juta jiwa.</text>
+<text x="60" y="332" font-size="80" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#0f766e">Satu negara,</text>
+<text x="60" y="416" font-size="80" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#0f766e">dalam angka.</text>
+<text x="62" y="462" font-size="25" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Penduduk, ekonomi, pengangguran, kemiskinan,</text>
+<text x="62" y="494" font-size="25" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">IPM, dan 38 provinsi — dari rilis resmi BPS.</text>
+<text x="720" y="184" font-size="17" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d" letter-spacing="1">PENDUDUK MENURUT PULAU, 2025</text>
+<text x="720" y="222" font-size="20" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Jawa</text>
+<rect x="720" y="228" width="290.0" height="10" fill="#0f766e" />
+<text x="1020.0" y="238" font-size="18" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d">158,08</text>
+<text x="720" y="266" font-size="20" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Sumatera</text>
+<rect x="720" y="272" width="114.21685222672062" height="10" fill="#d9a441" />
+<text x="844.2168522267207" y="282" font-size="18" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d">62,26</text>
+<text x="720" y="310" font-size="20" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Sulawesi</text>
+<rect x="720" y="316" width="38.598178137651814" height="10" fill="#5b6b82" />
+<text x="768.5981781376518" y="326" font-size="18" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d">21,04</text>
+<text x="720" y="354" font-size="20" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Kalimantan</text>
+<rect x="720" y="360" width="32.929529352226716" height="10" fill="#5b6b82" />
+<text x="762.9295293522267" y="370" font-size="18" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d">17,95</text>
+<text x="720" y="398" font-size="20" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Bali &amp; Nusa Tenggara</text>
+<rect x="720" y="404" width="29.242155870445337" height="10" fill="#5b6b82" />
+<text x="759.2421558704453" y="414" font-size="18" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d">15,94</text>
+<text x="720" y="442" font-size="20" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Papua</text>
+<rect x="720" y="448" width="10.676872469635628" height="10" fill="#5b6b82" />
+<text x="740.6768724696357" y="458" font-size="18" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d">5,82</text>
+<text x="720" y="486" font-size="20" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#14213d">Maluku</text>
+<rect x="720" y="492" width="6.1272773279352215" height="10" fill="#5b6b82" />
+<text x="736.1272773279352" y="502" font-size="18" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="bold" fill="#14213d">3,34</text>
+<path d="M60,530 L1140,530" stroke="#ddd5c7" stroke-width="2" />
+<text x="60" y="578" font-size="44" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d">38</text>
+<text x="60" y="602" font-size="15" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#5b6b82" letter-spacing="1">PROVINSI</text>
+<text x="345" y="578" font-size="44" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d">5,11%</text>
+<text x="345" y="602" font-size="15" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#5b6b82" letter-spacing="1">PERTUMBUHAN EKONOMI 2025</text>
+<path d="M317,544 L317,596" stroke="#ddd5c7" stroke-width="2" />
+<text x="630" y="578" font-size="44" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d">75,02</text>
+<text x="630" y="602" font-size="15" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#5b6b82" letter-spacing="1">IPM NASIONAL 2024</text>
+<path d="M602,544 L602,596" stroke="#ddd5c7" stroke-width="2" />
+<text x="915" y="578" font-size="44" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d">8,25%</text>
+<text x="915" y="602" font-size="15" font-family="'Segoe UI', Roboto, Arial, sans-serif" fill="#5b6b82" letter-spacing="1">KEMISKINAN SEP 2025</text>
+<path d="M887,544 L887,596" stroke="#ddd5c7" stroke-width="2" />
+</svg>

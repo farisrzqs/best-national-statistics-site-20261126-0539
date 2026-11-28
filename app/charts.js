@@ -73,9 +73,11 @@ export function lineChart(series, opts = {}) {
   let dots = "";
   series.forEach((d, i) => {
     const [cx, cy] = pts[i];
+    // Edge labels anchor inward so they never clip at the SVG border.
+    const anchor = i === 0 ? "start" : i === series.length - 1 ? "end" : "middle";
     dots += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="${TEAL}" stroke="#fff" stroke-width="1.4"/>`;
-    dots += `<text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" text-anchor="middle" class="chart-value">${esc(opts.format ? opts.format(d.value) : d.value)}</text>`;
-    dots += `<text x="${cx.toFixed(1)}" y="${h - 8}" text-anchor="middle" class="chart-label">${esc(d.label)}</text>`;
+    dots += `<text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" text-anchor="${anchor}" class="chart-value">${esc(opts.format ? opts.format(d.value) : d.value)}</text>`;
+    dots += `<text x="${cx.toFixed(1)}" y="${h - 8}" text-anchor="${anchor}" class="chart-label">${esc(d.label)}</text>`;
   });
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(opts.title ?? "grafik garis")}" class="chart"><path d="${line}" fill="none" stroke="${TEAL}" stroke-width="2.4" stroke-linejoin="round"/>${dots}</svg>`;
 }
@@ -126,6 +128,39 @@ export function shareBar(parts, opts = {}) {
     x += sw;
   });
   return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(opts.title ?? "komposisi")}" class="chart">${segs}</svg>`;
+}
+
+// Tile-grid cartogram: one square per province, laid out roughly where the
+// province sits on the map. items: [{code, label, value, x, y, href}].
+// Colour is a sequential teal ramp over the value range; the legend under
+// the map names the low and high ends. Each tile is a link with a <title>.
+export function tileMap(items, opts = {}) {
+  const tile = opts.tile ?? 44;
+  const gap = 3;
+  const cols = Math.max(...items.map((d) => d.x)) + 1;
+  const rows = Math.max(...items.map((d) => d.y)) + 1;
+  const w = cols * (tile + gap);
+  const h = rows * (tile + gap);
+  const values = items.map((d) => d.value);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  // Five-step ramp from pale sand-teal to deep teal (colourblind-safer than red-green).
+  const ramp = ["#e8e3d0", "#cfe0d2", "#9dc3ae", "#5d9c84", "#0f766e"];
+  const step = (v) => {
+    const t = max === min ? 0 : (v - min) / (max - min);
+    return ramp[Math.min(ramp.length - 1, Math.floor(t * ramp.length))];
+  };
+  let tiles = "";
+  for (const d of items) {
+    const x = d.x * (tile + gap);
+    const y = d.y * (tile + gap);
+    const fill = step(d.value);
+    const dark = ramp.indexOf(fill) >= 3;
+    const textFill = dark ? "#ffffff" : INK;
+    tiles += `<a href="${esc(d.href)}"><title>${esc(d.label)}: ${esc(opts.format ? opts.format(d.value) : d.value)}</title><rect x="${x}" y="${y}" width="${tile}" height="${tile}" fill="${fill}" stroke="#fffdf8" stroke-width="1.5"/><text x="${x + tile / 2}" y="${y + tile / 2 - 2}" text-anchor="middle" class="tile-code" fill="${textFill}">${esc(d.code)}</text><text x="${x + tile / 2}" y="${y + tile / 2 + 12}" text-anchor="middle" class="tile-value" fill="${textFill}">${esc(opts.short ? opts.short(d.value) : d.value)}</text></a>`;
+  }
+  const legend = ramp.map((c, i) => `<i style="background:${c}"></i>`).join("");
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(opts.title ?? "peta petak provinsi")}" class="chart tilemap">${tiles}</svg><p class="tile-legend"><span>${esc(opts.lowLabel ?? "rendah")}</span>${legend}<span>${esc(opts.highLabel ?? "tinggi")}</span></p>`;
 }
 
 export const COLORS = { ink: INK, teal: TEAL, clay: CLAY, grid: GRID, sand: "#d9a441", slate: "#5b6b82", moss: "#7a8c5a" };

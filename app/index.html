@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AngkaNusa — Statistik Indonesia dalam Angka</title>
 <meta name="description" content="Angka resmi Indonesia dari BPS: penduduk, ekonomi, pengangguran, kemiskinan, IPM, dan 38 provinsi.">
+<meta property="og:title" content="AngkaNusa — Statistik Indonesia dalam Angka">
+<meta property="og:description" content="284,67 juta jiwa, 38 provinsi, satu halaman angka resmi BPS: penduduk, ekonomi, IPM, dan peta petak provinsi.">
+<meta property="og:image" content="og-card.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="main.js"></script>
 </head>
@@ -22,6 +26,11 @@
     <a href="#/bandingkan" data-nav="bandingkan">Bandingkan</a>
     <a href="#/sumber" data-nav="sumber">Sumber</a>
   </nav>
+  <div class="site-search">
+    <label class="visually-hidden" for="site-search">Cari provinsi atau ibu kota</label>
+    <input type="search" id="site-search" placeholder="Cari provinsi / ibu kota&hellip;" autocomplete="off" aria-label="Cari provinsi atau ibu kota">
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
 </header>
 <main id="app"></main>
 <footer class="colophon">

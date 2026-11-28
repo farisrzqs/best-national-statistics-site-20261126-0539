@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="64" height="64" viewBox="0 0 64 64">
+<defs>
+</defs>
+<rect x="0" y="0" width="64" height="64" fill="#fffdf8" />
+<rect x="3" y="3" width="58" height="58" fill="none" stroke="#14213d" stroke-width="4" />
+<text x="28" y="46" font-size="40" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#14213d" text-anchor="middle">A</text>
+<text x="44" y="46" font-size="40" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#c7512f" text-anchor="middle">.</text>
+</svg>

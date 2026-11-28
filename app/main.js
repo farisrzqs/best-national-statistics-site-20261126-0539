@@ -3,6 +3,7 @@
 //         #/bandingkan  #/sumber
 
 import { homeView, populationView, economyView, provincesView, provinceView, compareView, sourcesView } from "./views.js";
+import { PROVINCES } from "./data.js";
 
 const app = document.getElementById("app");
 const provinceState = { q: "", region: "Semua", sort: "pop" };
@@ -73,6 +74,8 @@ function wireControls(section) {
     q.addEventListener("input", update);
     region.addEventListener("change", update);
     sort.addEventListener("change", update);
+    const csvBtn = document.getElementById("csv-download");
+    if (csvBtn) csvBtn.addEventListener("click", downloadCsv);
   }
   if (section === "bandingkan") {
     const a = document.getElementById("cmp-a");
@@ -84,5 +87,64 @@ function wireControls(section) {
   }
 }
 
+// CSV export of the province table, built from the same data the page
+// shows, with the source notes as comment lines at the top.
+function downloadCsv() {
+  const esc = (v) => {
+    const s = String(v ?? "");
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const growth = (p) => (p.pop2020 ? (((p.pop - p.pop2020) / p.pop2020) * 100).toFixed(2) : "");
+  const lines = [
+    "# AngkaNusa - 38 provinsi Indonesia",
+    "# Penduduk: BPS, estimasi pertengahan 2025 & 2024 (Proyeksi Penduduk 2020-2050); Sensus Penduduk 2020",
+    "# IPM: BPS, Indeks Pembangunan Manusia 2024. Kepadatan = penduduk 2025 / luas, dibulatkan.",
+    "# Provinsi wilayah Papua berubah batas pada 2022; kolom penduduk_2020 kosong untuk provinsi tersebut.",
+    "kode,provinsi,ibu_kota,pulau,luas_km2,penduduk_2025,penduduk_2024,penduduk_2020,tumbuh_2020_2025_persen,kepadatan_per_km2,ipm_2024,kota,kabupaten",
+    ...PROVINCES.map((p) => [p.code, p.name, p.capital, p.region, p.area, p.pop, p.pop2024, p.pop2020 ?? "", growth(p), p.density, p.ipm, p.cities, p.regencies].map(esc).join(",")),
+  ];
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "angkanusa-38-provinsi.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Header search: type a province or capital, jump straight to its page.
+function wireHeaderSearch() {
+  const input = document.getElementById("site-search");
+  const box = document.getElementById("search-results");
+  if (!input || !box) return;
+  const hide = () => { box.hidden = true; box.innerHTML = ""; };
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) { hide(); return; }
+    const hits = PROVINCES.filter((p) => p.name.toLowerCase().includes(q) || p.capital.toLowerCase().includes(q)).slice(0, 6);
+    if (!hits.length) {
+      box.innerHTML = `<p class="search-empty">Tidak ditemukan. Coba nama provinsi atau ibu kota lain.</p>`;
+    } else {
+      box.innerHTML = hits.map((p) => `<a href="#/provinsi/${p.code}"><strong>${p.name}</strong><span>${p.capital} &middot; ${p.region}</span></a>`).join("");
+    }
+    box.hidden = false;
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const first = box.querySelector("a");
+      if (first) { location.hash = first.getAttribute("href"); hide(); input.blur(); }
+      e.preventDefault();
+    }
+    if (e.key === "Escape") hide();
+  });
+  box.addEventListener("click", hide);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".site-search")) hide();
+  });
+}
+
 window.addEventListener("hashchange", render);
+wireHeaderSearch();
 render();
